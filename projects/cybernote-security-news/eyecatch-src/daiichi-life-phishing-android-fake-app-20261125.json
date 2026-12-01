@@ -1,0 +1,13 @@
+{
+  "layout": "panel",
+  "tone": "alert",
+  "kicker_date": "2026.11",
+  "title": ["第一生命をかたる", "フィッシングメール"],
+  "subtitle": "Androidの不正アプリへ誘導",
+  "figure": "配信継続を確認",
+  "lead": "満期保険金や控除証明書の案内を装う",
+  "rows": [["注意喚起", "2026年11月25日", "cyan"], ["対策", "アプリは公式ストアから", "green"]],
+  "icon": "phone",
+  "badge": "warning",
+  "source": "フィッシング対策協議会"
+}
