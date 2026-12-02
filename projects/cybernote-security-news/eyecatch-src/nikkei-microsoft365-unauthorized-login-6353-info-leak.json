@@ -1,0 +1,27 @@
+{
+  "layout": "panel",
+  "tone": "alert",
+  "kicker_date": "2026.11",
+  "title": [
+    "日本経済新聞社",
+    "Microsoft 365"
+  ],
+  "subtitle": "社員アカウントに不正ログイン",
+  "figure": "6,353件",
+  "lead": "氏名やメールアドレスが漏えいの恐れ",
+  "rows": [
+    [
+      "公表",
+      "2026年11月30日",
+      "cyan"
+    ],
+    [
+      "対応",
+      "偽メールに注意",
+      "green"
+    ]
+  ],
+  "icon": "cloud",
+  "badge": "warning",
+  "source": "日本経済新聞社"
+}
