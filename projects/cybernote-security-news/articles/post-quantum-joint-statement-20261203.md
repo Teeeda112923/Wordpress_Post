@@ -50,6 +50,8 @@ sources:
 個人がまずやることは、OSとブラウザを最新に保つことと、この話題に便乗した詐欺に注意することです。
 この記事は12月3日時点の情報で、続報が出たら更新します。
 
+%%BLOGCARD:https://www.anthropic.com/news/joint-statement-post-quantum-cryptography%%
+
 ## 耐量子暗号をめぐる共同声明と米政府の勧告の概要
 
 12月2日（米国時間）、米国では政府機関の文書と企業の声明が同じ日に出されました。
