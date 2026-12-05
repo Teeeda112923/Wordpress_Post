@@ -1,0 +1,13 @@
+{
+  "layout": "panel",
+  "tone": "alert",
+  "kicker_date": "2026.12",
+  "title": ["ZOZO", "開発環境に不正アクセス"],
+  "subtitle": "第二報で取引先の情報漏えいを確認",
+  "figure": "取引先3,324社",
+  "lead": "うち1,506社は振込先の口座情報も漏えい",
+  "rows": [["公表", "2026年12月4日", "cyan"], ["対応", "偽の連絡に注意", "green"]],
+  "icon": "database",
+  "badge": "warning",
+  "source": "株式会社ZOZO"
+}
