@@ -1,0 +1,13 @@
+{
+  "layout": "panel",
+  "tone": "alert",
+  "kicker_date": "2026.12",
+  "title": "109シネマズ",
+  "subtitle": "公式サイトへの不正アクセス",
+  "figure": "約170万件",
+  "lead": "会員のパスワードも漏えいの可能性",
+  "rows": [["第2報", "2026年12月5日", "cyan"], ["対応", "同じパスワードを変更", "green"]],
+  "icon": "database",
+  "badge": "warning",
+  "source": "株式会社東急レクリエーション"
+}
