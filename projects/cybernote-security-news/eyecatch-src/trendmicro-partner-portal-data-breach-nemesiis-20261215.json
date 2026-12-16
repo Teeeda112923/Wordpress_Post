@@ -1,0 +1,13 @@
+{
+  "layout": "panel",
+  "tone": "alert",
+  "kicker_date": "2026.12",
+  "title": ["トレンドマイクロ", "顧客情報の一部が漏えい"],
+  "subtitle": "IISの脆弱性NemesIISの悪用で",
+  "figure": "パスワードも漏えい",
+  "lead": "代理店向けポータルの氏名・メールなど",
+  "rows": [["公表", "2026年12月15日", "cyan"], ["対策", "パスワードを変更", "green"]],
+  "icon": "server",
+  "badge": "warning",
+  "source": "トレンドマイクロ株式会社"
+}
