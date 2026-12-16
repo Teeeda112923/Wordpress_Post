@@ -1,0 +1,13 @@
+{
+  "layout": "panel",
+  "tone": "alert",
+  "kicker_date": "2026.12",
+  "title": "日本ピザハット",
+  "subtitle": "決済APIへの不正アクセス",
+  "figure": "4,074,382件",
+  "lead": "カード下4桁と有効期限も1万4,570件",
+  "rows": [["第2報", "2026年12月16日", "cyan"], ["対応", "偽メールに注意", "green"]],
+  "icon": "browser",
+  "badge": "warning",
+  "source": "日本ピザハット株式会社"
+}
