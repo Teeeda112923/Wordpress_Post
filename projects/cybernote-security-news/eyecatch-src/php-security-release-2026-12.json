@@ -1,0 +1,13 @@
+{
+  "layout": "stack",
+  "tone": "alert",
+  "label": "緊急セキュリティ更新",
+  "title": "PHP本体",
+  "cve": "CVE-2026-151070 ほか",
+  "cvss": "9.3",
+  "status": "修正版8.5.14などを公開",
+  "action": "今すぐ修正版へ更新",
+  "action_accent": "今すぐ",
+  "icon": "code",
+  "badge": "warning"
+}
