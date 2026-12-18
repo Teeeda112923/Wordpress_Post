@@ -1,0 +1,5 @@
+state=published
+no457_post_id=10366
+no457_post_url=https://www.cybernote.click/2026/12/18/keieisou-security-setsumei/
+no457_media=https://www.cybernote.click/wp-content/uploads/2026/12/keieisou-security-setsumei.png
+run_url=https://github.com/Teeeda112923/Wordpress_Post/actions/runs/50218179572
