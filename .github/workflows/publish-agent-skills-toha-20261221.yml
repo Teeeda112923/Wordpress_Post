@@ -23,6 +23,8 @@ env:
   TARGET_NOS: '462'
   SLUGS: 'agent-skills-toha'
   ARTICLE: projects/cybernote-security-news/articles/agent-skills-toha.md
+  INLINE_DIR: projects/cybernote-security-news/article-images
+  INLINE_KEYS: 'post'
   STATUS_FILE: .github/agent-skills-toha-20261221-publication-status.txt
   PYTHONUNBUFFERED: '1'
   WP_BLOCK_RETRY_COUNT: '1'
@@ -86,6 +88,33 @@ jobs:
       - name: Run regression tests
         run: python -m unittest discover -s projects/cybernote-security-news/tests -p 'test_*.py'
 
+      - name: Upload inline image and inject URLs
+        env:
+          WP_BASE_URL: ${{ secrets.WP_BASE_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          WP_USER_AGENT: ${{ vars.WP_USER_AGENT }}
+          WP_EXTRA_HEADERS: ${{ secrets.WP_EXTRA_HEADERS }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from wp_auto_post import WordPressClient
+          article=Path(os.environ["ARTICLE"]); md=article.read_text(encoding="utf-8")
+          alts={"post":"OpenAIがMuseに新しい能力を追加したと誤って伝えるXの投稿。投稿者の情報は隠して加工"}
+          wp=WordPressClient(os.environ["WP_BASE_URL"],os.environ["WP_USERNAME"],os.environ["WP_APP_PASSWORD"])
+          for key in os.environ["INLINE_KEYS"].split(","):
+              marker="{{INLINE_IMAGE_URL:"+key+"}}"
+              if marker not in md:
+                  print("already injected:", key); continue
+              img=Path(os.environ["INLINE_DIR"])/f"agent-skills-toha-{key}.png"
+              _, url=wp.upload_media(img, alt_text=alts[key])
+              if not url: raise RuntimeError(f"inline media URL missing: {key}")
+              md=md.replace(marker,url); print("inline image uploaded:", url)
+          if "{{INLINE_IMAGE_URL" in md: raise SystemExit("unresolved inline image marker")
+          article.write_text(md,encoding="utf-8")
+          PY
+
       - name: Publish to WordPress
         env:
           WP_BASE_URL: ${{ secrets.WP_BASE_URL }}
@@ -144,6 +173,7 @@ jobs:
               post=wp.request('GET',f'posts/{post_id}',params={'context':'edit'})
               if post.get('status')!='publish': raise SystemExit(f"unexpected post status No.{no}: {post.get('status')}")
               raw=str((post.get('content') or {}).get('raw') or '')
+              if 'agent-skills-toha-post' not in raw: raise SystemExit(f'inline image missing No.{no}')
               media_id=int(post.get('featured_media') or 0)
               if not media_id: raise SystemExit(f'featured media missing: {no}')
               media=wp.request('GET',f'media/{media_id}',params={'context':'edit'})
