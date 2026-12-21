@@ -1,0 +1,85 @@
+name: CyberNote Urgent Vuln Watch
+
+# 緊急脆弱性の見張り（2026-12-21 運営者の決定）。
+# 1時間ごとにKEV・NVD・Redditを見て、緊急の基準に合うCVEを
+# projects/cybernote-security-news/data/urgent_queue.csv に「未処理」で積むだけ。
+# AIは使わないのでコストはほぼかからない。記事を書くのはClaudeの定期タスク
+# （prompts/urgent_vuln_task.md）で、キューが空なら何もせず終わる。
+#
+# 緊急の基準
+#   CVSS 9.5以上            → 無条件
+#   CVSS 9.0以上 9.5未満    → CISA KEV掲載、または r/netsec・r/cybersecurity で話題
+#
+# 任意のシークレット
+#   NVD_API_KEY                         NVDのAPIキー（無くても動くが遅い）
+#   REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET
+#     Redditのアプリ（script）。GitHub ActionsのIPは無認証だと弾かれやすい
+# 任意の変数
+#   REDDIT_MIN_POSTS   話題とみなす投稿数（既定1。様子を見て上げる）
+
+on:
+  schedule:
+    # 毎時7分（UTC）。:00 は混むので避ける。Claude側は毎時37分に拾う
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "キューを書き換えず判定だけ見る"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cybernote-urgent-vuln-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install "requests>=2.32.0"
+
+      - name: Test rules
+        run: python -m unittest projects/cybernote-security-news/tests/test_urgent_vuln_watch.py
+
+      - name: Watch KEV / NVD / Reddit
+        id: watch
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_MIN_POSTS: ${{ vars.REDDIT_MIN_POSTS || '1' }}
+        run: |
+          DRY=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
+          python projects/cybernote-security-news/src/urgent_vuln_watch.py --repo-root . $DRY
+
+      - name: Commit queue
+        if: steps.watch.outputs.changed == 'true' && inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/cybernote-security-news/data/urgent_queue.csv
+          if git diff --cached --quiet; then
+            echo "キュー変更なし"; exit 0
+          fi
+          git commit -m "Update urgent vuln queue (+${{ steps.watch.outputs.added }})"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main
+            sleep $(( attempt * 5 ))
+          done
+          echo "::error title=キューをpushできません::main への push に3回失敗しました"
+          exit 1
