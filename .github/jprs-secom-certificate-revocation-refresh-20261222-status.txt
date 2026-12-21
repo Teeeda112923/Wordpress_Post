@@ -1,0 +1,5 @@
+state=published
+no432_post_id=10216
+no432_post_url=https://www.cybernote.click/2026/12/14/jprs-secom-certificate-revocation-20261219/
+no432_media=https://www.cybernote.click/wp-content/uploads/2026/12/jprs-secom-certificate-revocation-20261219.png
+run_url=https://github.com/Teeeda112923/Wordpress_Post/actions/runs/50929609433
