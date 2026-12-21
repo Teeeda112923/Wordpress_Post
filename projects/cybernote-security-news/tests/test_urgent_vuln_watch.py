@@ -12,7 +12,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from urgent_vuln_watch import CISA_ADP_SOURCE, decide, pick_cvss  # noqa: E402
+from urgent_vuln_watch import CISA_ADP_SOURCE, decide, load_vendors, pick_cvss, popular_match  # noqa: E402
+
+VENDORS = load_vendors(Path(__file__).resolve().parents[1] / "data" / "urgent_vendors.txt")
 
 
 def metric(source: str, score: float, version: str = "3.1") -> dict:
@@ -62,6 +64,20 @@ class PickCvssTest(unittest.TestCase):
 
     def test_no_metrics(self) -> None:
         self.assertEqual(pick_cvss({})[0], None)
+
+
+class PopularTest(unittest.TestCase):
+    def test_cpe_vendor(self) -> None:
+        self.assertEqual(popular_match(["fortinet:fortios"], "", VENDORS), "fortinet")
+
+    def test_obscure_project_skipped(self) -> None:
+        summary = ("A vulnerability was found in SourceCodester Online Store 1.0. "
+                   "Affected is an unknown function of the file /admin/login.php. "
+                   "The exploit has been disclosed to the public on GitHub.")
+        self.assertEqual(popular_match([], summary, VENDORS), "")
+
+    def test_description_fallback(self) -> None:
+        self.assertTrue(popular_match([], "Cisco IOS XE Software allows RCE", VENDORS))
 
 
 if __name__ == "__main__":
