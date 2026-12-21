@@ -43,7 +43,7 @@ USER_AGENT = "cybernote-urgent-vuln-watch/1.0 (+https://www.cybernote.click/)"
 
 QUEUE_COLUMNS = [
     "検知日時JST", "CVE", "CVSS", "CVSS版", "評価元", "判定理由",
-    "KEV追加日", "Reddit件数", "公表日", "概要", "NVD_URL",
+    "KEV追加日", "Reddit件数", "公表日", "製品", "概要", "NVD_URL",
     "状態", "記事No", "備考",
 ]
 CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.IGNORECASE)
@@ -106,6 +106,50 @@ def decide(score: float | None, in_kev: bool, reddit_hits: int,
             reasons.append(f"Reddit話題（{reddit_hits}件）")
         if reasons:
             return "CVSS9.0以上＋" + "・".join(reasons)
+    return ""
+
+
+def cpe_products(cve: dict[str, Any]) -> list[str]:
+    """NVDのCPEから「ベンダー:製品」の一覧を取る（NVDの分析前は空のことが多い）。"""
+    out: list[str] = []
+    for conf in cve.get("configurations", []) or []:
+        for node in conf.get("nodes", []) or []:
+            for match in node.get("cpeMatch", []) or []:
+                parts = (match.get("criteria") or "").split(":")
+                if len(parts) > 4 and match.get("vulnerable", True):
+                    item = f"{parts[3]}:{parts[4]}"
+                    if item not in out:
+                        out.append(item)
+    return out
+
+
+def load_vendors(path: Path) -> list[str]:
+    if not path.exists():
+        return []
+    words = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip().lower()
+        if line and not line.startswith("#"):
+            words.append(line)
+    return words
+
+
+def popular_match(products: list[str], summary: str, vendors: list[str]) -> str:
+    """日本で知名度・普及がある製品か。当たった語を返す（無ければ空）。
+
+    CPEがあればCPEで判定し、無ければ英語の説明文で判定する。説明文は
+    「Apache」「PHP」など一般的な語が部品名として出るだけのこともあるので、
+    最終判断はClaude側が一次情報で行う。
+    """
+    if not vendors:
+        return "（判定リストなし）"
+    if products:
+        hay = " ".join(p.replace("_", " ") for p in products).lower()
+    else:
+        hay = summary.lower()
+    for word in vendors:
+        if re.search(r"(?<![a-z0-9])" + re.escape(word) + r"(?![a-z0-9])", hay):
+            return word
     return ""
 
 
@@ -309,6 +353,8 @@ def main() -> int:
         [data_dir / "news_ledger.csv", data_dir / "news_candidates.csv", queue_path],
         project / "articles",
     )
+    vendors = load_vendors(data_dir / "urgent_vendors.txt")
+    skipped_unpopular: list[str] = []
     token = reddit_token(session)
     reddit_failed = False
     added = 0
@@ -323,6 +369,12 @@ def main() -> int:
             continue
         score, version, source = pick_cvss(cve.get("metrics", {}))
         if score is None or score < 9.0:
+            continue
+        products = cpe_products(cve)
+        summary = english_summary(cve)
+        hit_word = popular_match(products, summary, vendors)
+        if not hit_word:
+            skipped_unpopular.append(cve_id)
             continue
 
         hits = 0
@@ -348,7 +400,8 @@ def main() -> int:
             "KEV追加日": kev.get(cve_id, ""),
             "Reddit件数": str(hits) if hits else "",
             "公表日": published.astimezone(JST).strftime("%Y-%m-%d"),
-            "概要": english_summary(cve),
+            "製品": "、".join(products[:3]) or f"（説明文で判定: {hit_word}）",
+            "概要": summary,
             "NVD_URL": f"https://nvd.nist.gov/vuln/detail/{cve_id}",
             "状態": "未処理",
             "記事No": "",
@@ -363,6 +416,8 @@ def main() -> int:
         print("::warning title=Reddit取得不可::Redditの検索結果を取れなかったCVEがあります。"
               "シークレット REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET を設定すると安定します")
 
+    if skipped_unpopular:
+        print(f"普及製品の判定リストに当たらず見送り: {len(skipped_unpopular)} 件 " + " ".join(skipped_unpopular[:30]))
     print(f"NVD候補 {len(cves)} 件、KEV直近追加 {len(kev_recent)} 件、キュー追加 {added} 件")
     if changed and not args.dry_run:
         write_queue(queue_path, queue)

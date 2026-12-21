@@ -1,0 +1,102 @@
+# 緊急枠で記事にする「日本で知名度・普及がある製品」の判定リスト（2026-12-21 運営者の決定）
+# 1行に1語。NVDのCPEのベンダー名・製品名、またはCVEの英語の説明文に含まれていれば対象。
+# 大文字小文字は区別しない。足したい製品があればここに追記する。
+microsoft
+windows
+exchange
+sharepoint
+azure
+google
+chrome
+android
+apple
+macos
+ios
+safari
+mozilla
+firefox
+thunderbird
+amazon
+aws
+oracle
+mysql
+cisco
+fortinet
+fortios
+fortigate
+palo alto
+paloaltonetworks
+pan-os
+vmware
+broadcom
+apache
+tomcat
+struts
+nginx
+f5
+big-ip
+ivanti
+citrix
+netscaler
+sonicwall
+juniper
+check point
+checkpoint
+sophos
+trend micro
+trendmicro
+wordpress
+joomla
+drupal
+openssl
+openssh
+linux kernel
+red hat
+redhat
+ubuntu
+debian
+gitlab
+jenkins
+atlassian
+confluence
+jira
+adobe
+acrobat
+sap
+salesforce
+zoom
+slack
+veeam
+acronis
+synology
+qnap
+buffalo
+nec
+fujitsu
+hitachi
+yamaha
+ricoh
+cybozu
+サイボウズ
+movable type
+sixapart
+six apart
+node.js
+nodejs
+kubernetes
+gogs
+grafana
+cpanel
+plesk
+zyxel
+tp-link
+d-link
+asus
+hpe
+aruba
+dell
+lenovo
+intel
+nvidia
+qualcomm
+samsung
