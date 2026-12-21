@@ -79,7 +79,7 @@ OpenAIがMuseに新しい機能を大量に追加した、という投稿がXで
 
 実際の投稿の一部です。投稿者の情報は隠しています。
 
-![OpenAIがMuseに新しい能力を追加したと誤って伝えるXの投稿。投稿者の情報は隠して加工]({{INLINE_IMAGE_URL:post}})
+![OpenAIがMuseに新しい能力を追加したと誤って伝えるXの投稿。投稿者の情報は隠して加工](https://www.cybernote.click/wp-content/uploads/2026/12/agent-skills-toha-post.png)
 
 出典：Xの投稿（2026年12月21日に確認）を一部加工
 
