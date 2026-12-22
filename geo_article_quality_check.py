@@ -34,6 +34,8 @@ PRIMARY_DOMAINS = {
     "aikido.dev", "gitguardian.com", "chainguard.dev",
     # 証明書発行の当事者（JPRS・セコム・NII）と、CAの不備を審査するMozillaの公開バグ管理（2026-12）
     "jprs.jp", "secomtrust.net", "nii.ac.jp", "mozilla.org",
+    # 開発元の公式セキュリティ公告（Spring。2026-12-22追加）
+    "spring.io",
 }
 
 IMPACT_PATTERNS = {
