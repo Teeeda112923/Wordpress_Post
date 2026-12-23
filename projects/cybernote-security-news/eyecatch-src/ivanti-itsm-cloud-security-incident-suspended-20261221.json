@@ -1,0 +1,12 @@
+{
+  "layout": "panel",
+  "tone": "alert",
+  "kicker_date": "2026.12",
+  "title": ["Ivanti ITSM", "クラウド版が停止"],
+  "subtitle": "連携用の認証情報に不正アクセス",
+  "figure": "全環境でサービス停止",
+  "rows": [["停止", "2026年12月21日", "cyan"], ["対策", "連携の認証情報を変更", "green"]],
+  "icon": "cloud",
+  "badge": "warning",
+  "source": "Ivanti Cloud Status"
+}

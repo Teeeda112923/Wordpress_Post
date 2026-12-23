@@ -36,6 +36,8 @@ PRIMARY_DOMAINS = {
     "jprs.jp", "secomtrust.net", "nii.ac.jp", "mozilla.org",
     # 開発元の公式セキュリティ公告（Spring。2026-12-22追加）
     "spring.io",
+    # Ivantiの公式状況ページ・顧客向け公告（2026-12-23追加。クラウドITSM停止インシデント）
+    "ivanti.com", "ivanticloud.com",
 }
 
 IMPACT_PATTERNS = {
