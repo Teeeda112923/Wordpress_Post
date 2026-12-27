@@ -1,0 +1,13 @@
+{
+  "layout": "panel",
+  "tone": "alert",
+  "kicker_date": "2026.12",
+  "title": ["マイナポータル", "申請システムに不正アクセス"],
+  "subtitle": "個人情報が漏えいした恐れ",
+  "figure": "約30万人",
+  "lead": "途中でやめた申請のデータも対象",
+  "rows": [["公表", "2026年12月25日", "cyan"], ["対応", "急ぐ手続きは窓口か郵送", "green"]],
+  "icon": "phone",
+  "badge": "warning",
+  "source": "デジタル庁"
+}
