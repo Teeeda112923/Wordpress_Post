@@ -1,0 +1,13 @@
+{
+  "layout": "panel",
+  "tone": "alert",
+  "kicker_date": "2026.12",
+  "title": ["クレディセゾン", "監視システムに不正アクセス"],
+  "subtitle": "会員情報の一部が漏えいした恐れ",
+  "figure": "5,919件",
+  "lead": "認証用トークンなど（重複を含む）",
+  "rows": [["公表", "2026年12月27日", "cyan"], ["対応", "公式サイトで確認", "green"]],
+  "icon": "monitor",
+  "badge": "warning",
+  "source": "クレディセゾン"
+}
